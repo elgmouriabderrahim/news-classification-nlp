@@ -1,0 +1,67 @@
+name: news-classification-nlp
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+  image: news-classification-nlp:local
+
+  working_dir: /workspace
+
+  volumes:
+    - .:/workspace
+    - huggingface_cache:/opt/huggingface
+    - gensim_cache:/root/gensim-data
+
+  environment:
+    PYTHONPATH: /workspace
+    PYTHONUNBUFFERED: "1"
+    TF_CPP_MIN_LOG_LEVEL: "2"
+    CUDA_VISIBLE_DEVICES: "-1"
+    HF_HOME: /opt/huggingface
+    NLTK_DATA: /opt/nltk_data
+
+  init: true
+
+services:
+
+  # JupyterLab - NLP experiments and model training
+  jupyter:
+    <<: *common
+
+    container_name: news-nlp-jupyter
+
+    ports:
+      - "127.0.0.1:8888:8888"
+
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --allow-root
+      - --ServerApp.root_dir=/workspace
+      - --IdentityProvider.token=
+
+  # Streamlit - News classification application
+  streamlit:
+    <<: *common
+
+    container_name: news-nlp-streamlit
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    command:
+      - streamlit
+      - run
+      - app/main.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+
+volumes:
+  huggingface_cache:
+  gensim_cache:
