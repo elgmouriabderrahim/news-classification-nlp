@@ -1,0 +1,11 @@
+{
+  "model": "GRU",
+  "embedding": "GloVe",
+  "max_length": 100,
+  "class_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ]
+}
