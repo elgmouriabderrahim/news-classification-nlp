@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 import tensorflow as tf
 
-st.set_page_config(page_title="News Classifier", page_icon="📰")
+st.set_page_config(page_title="News Classifier")
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,7 +44,7 @@ def normalize_text(text):
     return text
 
 
-st.title("📰 News Classifier")
+st.title("News Classifier")
 st.write("Classify an English news article into one of four categories.")
 
 try:
