@@ -1,0 +1,46 @@
+# Data manipulation
+numpy
+pandas
+scipy
+
+# Dataset management
+datasets
+
+# NLP preprocessing
+nltk
+regex
+tokenizers
+
+# Word embeddings
+gensim
+
+# Machine Learning
+scikit-learn
+
+# Deep Learning - CPU
+tensorflow-cpu
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Jupyter environment
+jupyterlab
+ipykernel
+ipywidgets
+
+# Web application
+streamlit
+
+# Utilities
+joblib
+tqdm
+python-dotenv
+
+
+# NLP preprocessing
+nltk
+regex
+tokenizers
+transformers

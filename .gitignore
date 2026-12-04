@@ -1,0 +1,95 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# ==========================================
+# Virtual environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+.jupyter/
+
+# ==========================================
+# Datasets
+# ==========================================
+data/raw/*
+!data/raw/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# ==========================================
+# Trained models
+# ==========================================
+models/saved_models/*
+!models/saved_models/.gitkeep
+
+*.keras
+*.h5
+*.hdf5
+*.ckpt
+*.weights.h5
+
+# Large embedding files
+*.vec
+*.bin
+*.npy
+*.npz
+
+# ==========================================
+# Cache directories
+# ==========================================
+.cache/
+huggingface/
+nltk_data/
+gensim-data/
+
+# ==========================================
+# Training logs
+# ==========================================
+logs/
+runs/
+*.log
+events.out.tfevents.*
+
+# ==========================================
+# Testing
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# IDE and editors
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# Operating systems
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
